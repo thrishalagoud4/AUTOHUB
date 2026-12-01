@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutoHub - My Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>AutoHub</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="rent.html">Rent a Car</a>
+            <a href="buy.html">Buy a Car</a>
+            <a href="booking-history.html">My Bookings</a>
+            <a href="http://localhost:8082/AutoHub/LogoutServlet">Logout</a>
+            
+        </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <h1>My Profile</h1>
+        <p>View your account details.</p>
+
+        <div class="service-card">
+
+            <h3>Personal Information</h3>
+
+            <p><strong>Name:</strong> <span id="userName">User</span></p>
+
+            <p><strong>Email:</strong> <span id="userEmail">Not Available</span></p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        let params = new URLSearchParams(window.location.search);
+
+        let name = params.get("name");
+        let email = params.get("email");
+
+        if (name) {
+            document.getElementById("userName").innerText = name;
+        }
+
+        if (email) {
+            document.getElementById("userEmail").innerText = email;
+        }
+    </script>
+
+</body>
+</html>
+

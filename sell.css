@@ -1,0 +1,151 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: #f5f5f5;
+}
+
+/* Header */
+header {
+    background: #111;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #c9a227;
+}
+
+header h2 {
+    color: #c9a227;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #c9a227;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+    background: #151515;
+}
+
+.hero h1 {
+    color: #c9a227;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #ccc;
+}
+
+/* Sell Form Section */
+.booking-section {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #151515;
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+}
+
+.booking-section h2 {
+    text-align: center;
+    color: #c9a227;
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    color: #eee;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 5px;
+    outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: #c9a227;
+}
+
+form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #c9a227;
+    color: #111;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #e5b93d;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #c9a227;
+}
+
+footer h3 {
+    color: #c9a227;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #ccc;
+    margin: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .booking-section {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy a Car - AutoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>AutoHub</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rent.html">Rent a Car</a>
+            <a href="buy.html">Buy a Car</a>
+            <a href="sell.html">Sell a Car</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your Dream Car</h1>
+        <p>Explore quality used cars at affordable prices.</p>
+    </section>
+
+    <section class="featured-cars">
+
+        <h2>Available Cars for Sale</h2>
+
+        <div style="text-align:center; margin:20px;">
+            <input type="text" id="searchCar"
+                   placeholder="Search car name..."
+                   oninput="searchCars()">
+
+            <select id="fuel" onchange="searchCars()">
+                <option value="all">All Fuel Types</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+            </select>
+        </div>
+
+        <div class="car-container">
+
+            <div class="car-card" data-name="Hyundai Creta" data-fuel="Petrol">
+                <img src="images/car1.jpg" alt="Hyundai Creta">
+                <h4>Hyundai Creta</h4>
+                <p>2023 | Petrol | Automatic</p>
+                <p>Price: ₹12,00,000</p>
+                <button onclick="viewCarDetails('Hyundai Creta')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="car-card" data-name="Tata Nexon" data-fuel="Diesel">
+                <img src="images/car2.jpg" alt="Tata Nexon">
+                <h4>Tata Nexon</h4>
+                <p>2022 | Diesel | Manual</p>
+                <p>Price: ₹9,00,000</p>
+                <button onclick="viewCarDetails('Tata Nexon')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="car-card" data-name="Mahindra Thar" data-fuel="Petrol">
+                <img src="images/car3.jpg" alt="Mahindra Thar">
+                <h4>Mahindra Thar</h4>
+                <p>2024 | Petrol | Automatic</p>
+                <p>Price: ₹15,00,000</p>
+                <button onclick="viewCarDetails('Mahindra Thar')">
+                    View Details
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub</p>
+    </footer>
+
+    <script>
+
+        // Find the correct database listing ID
+        function viewCarDetails(carName) {
+
+            fetch("http://127.0.0.1:8082/AutoHub/approved-cars")
+
+            .then(response => response.json())
+
+            .then(cars => {
+
+                let selectedCar = cars.find(car =>
+                    car.carName.toLowerCase() === carName.toLowerCase()
+                );
+
+                if (selectedCar) {
+
+                    window.location.href =
+                        "http://127.0.0.1:8082/AutoHub/ViewCarDetailsServlet?listingId="
+                        + selectedCar.listingId;
+
+                } else {
+
+                    alert(carName + " details not found!");
+
+                }
+
+            })
+
+            .catch(error => {
+
+                alert("Unable to load car details!");
+
+                console.log(error);
+
+            });
+
+        }
+
+    </script>
+
+    <script src="js/buy.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - AutoHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="admin-purchase-bookings.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>AutoHub Admin</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rent.html">Rent</a>
+            <a href="buy.html">Buy</a>
+            <a href="admin-login.html">Logout</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome to AutoHub Administration</p>
+    </section>
+
+    <section class="services">
+
+        <h2>Admin Management</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <h3>Rental Bookings</h3>
+                <p>View and manage customer rental bookings.</p>
+
+                <button onclick="location.href='http://127.0.0.1:8082/AutoHub/admin/view-rental-bookings'">
+                    View Rental Bookings
+                </button>
+            </div>
+
+            <div class="service-card">
+                <h3>Buyer Bookings</h3>
+                <p>View and manage car purchase bookings.</p>
+
+                <button onclick="location.href='http://127.0.0.1:8082/AutoHub/admin/view-purchase-bookings'">
+                    View Buyer Bookings
+                </button>
+            </div>
+
+            <div class="service-card">
+                <h3>Seller Car Listings</h3>
+                <p>View and manage cars submitted by sellers.</p>
+
+                <button onclick="location.href='seller-cars.html'">
+                    View Seller Cars
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Admin Dashboard</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

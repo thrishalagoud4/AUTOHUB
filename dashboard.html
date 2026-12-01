@@ -1,0 +1,99 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutoHub - User Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>AutoHub</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rent.html">Rent a Car</a>
+            <a href="marketplace.html">Buy a Car</a>
+            <a href="http://127.0.0.1:8082/AutoHub/BookingHistoryServlet">My Bookings</a>
+            <a href="http://127.0.0.1:8082/AutoHub/MyPurchaseBookingsServlet">My Purchase Bookings</a>
+            <a href="http://127.0.0.1:8082/AutoHub/ProfileServlet">My Profile</a>
+            <a href="http://127.0.0.1:8082/AutoHub/LogoutServlet">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="services">
+
+        <h1 id="welcomeMessage">Welcome to Your Dashboard!</h1>
+
+        <p>Manage your activities with AutoHub.</p>
+
+        <div class="service-container">
+
+            <!-- Rent a Car -->
+            <div class="service-card">
+                <h3>Rent a Car</h3>
+                <p>Explore cars and book your favourite car.</p>
+                <a href="rent.html">Explore Cars</a>
+            </div>
+
+            <!-- Buy a Car -->
+            <div class="service-card">
+                <h3>Buy a Car</h3>
+                <p>Find your dream car at the best price.</p>
+                <a href="marketplace.html">Browse Cars</a>
+            </div>
+
+            <!-- Sell a Car -->
+            <div class="service-card">
+                <h3>Sell a Car</h3>
+                <p>Submit your car details for selling.</p>
+                <a href="sell.html">Sell Your Car</a>
+            </div>
+
+            <!-- My Rental Bookings -->
+            <div class="service-card">
+                <h3>My Bookings</h3>
+                <p>View your previous rental bookings.</p>
+                <a href="booking-history.html">View Bookings</a>
+            </div>
+
+            <!-- My Purchase Bookings -->
+            <div class="service-card">
+                <h3>My Purchase Bookings</h3>
+                <p>View your car purchase requests and booking status.</p>
+                <a href="http://127.0.0.1:8082/AutoHub/MyPurchaseBookingsServlet">
+                    View Purchase Bookings
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Display Logged-in User Name -->
+    <script>
+        let params = new URLSearchParams(window.location.search);
+        let name = params.get("name");
+
+        if (name) {
+            document.getElementById("welcomeMessage").innerText =
+                "Welcome, " + name + "!";
+        }
+    </script>
+
+</body>
+</html>
+
+
+

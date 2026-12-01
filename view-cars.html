@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - View Cars</title>
+</head>
+
+<body>
+
+    <h2>Admin - Pending Car Listings</h2>
+
+    <p id="message"></p>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>Listing ID</th>
+                <th>User ID</th>
+                <th>Car Name</th>
+                <th>Year</th>
+                <th>Fuel</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="carTable">
+        </tbody>
+
+    </table>
+
+    <script>
+
+        function loadCars() {
+
+            fetch("http://127.0.0.1:8082/AutoHub/admin/view-cars", {
+                method: "GET",
+                credentials: "include"
+            })
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("HTTP Error: " + response.status);
+                }
+
+                return response.json();
+
+            })
+
+            .then(cars => {
+
+                let table = document.getElementById("carTable");
+                let message = document.getElementById("message");
+
+                table.innerHTML = "";
+
+                if (cars.length === 0) {
+                    message.innerHTML = "No Pending Car Listings Found!";
+                    return;
+                }
+
+                message.innerHTML = "";
+
+                cars.forEach(car => {
+
+                    let row = document.createElement("tr");
+
+                    row.innerHTML = `
+                        <td>${car.listingId}</td>
+                        <td>${car.userId}</td>
+                        <td>${car.carName}</td>
+                        <td>${car.year}</td>
+                        <td>${car.fuel}</td>
+                        <td>${car.price}</td>
+                        <td>${car.description}</td>
+                        <td>${car.listingStatus}</td>
+
+                        <td>
+                            <form action="http://127.0.0.1:8082/AutoHub/admin/approve-car"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="listingId"
+                                       value="${car.listingId}">
+
+                                <button type="submit">Approve</button>
+
+                            </form>
+
+                            <br>
+
+                            <form action="http://127.0.0.1:8082/AutoHub/admin/reject-car"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="listingId"
+                                       value="${car.listingId}">
+
+                                <button type="submit">Reject</button>
+
+                            </form>
+                        </td>
+                    `;
+
+                    table.appendChild(row);
+
+                });
+
+            })
+
+            .catch(error => {
+
+                console.log("Error:", error);
+
+                document.getElementById("message").innerHTML =
+                    "Unable to load car listings! " + error.message;
+
+            });
+
+        }
+
+        loadCars();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Car Approval</title>
+</head>
+<body>
+
+    <h2>Admin Car Approval</h2>
+
+    <button onclick="approveCar()">
+        Approve Car 1
+    </button>
+
+    <button onclick="rejectCar()">
+        Reject Car 2
+    </button>
+
+    <h3>Output:</h3>
+
+    <p id="result">Click a button to test.</p>
+
+    <script>
+
+        function approveCar() {
+    updateCar(3, "approve-car");
+}
+
+function rejectCar() {
+    updateCar(3, "reject-car");
+}
+
+        function updateCar(id, action) {
+
+            fetch("http://localhost:8082/AutoHub/admin/" + action, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                    "application/x-www-form-urlencoded"
+                },
+
+                body: "listingId=" + id
+
+            })
+
+            .then(response => {
+                return response.text().then(data => {
+
+                    if (!response.ok) {
+                        throw new Error(data);
+                    }
+
+                    return data;
+                });
+            })
+
+            .then(data => {
+                document.getElementById("result").innerHTML = data;
+            })
+
+            .catch(error => {
+                document.getElementById("result").innerHTML =
+                    "Error: " + error.message;
+            });
+        }
+
+    </script>
+
+</body>
+</html>

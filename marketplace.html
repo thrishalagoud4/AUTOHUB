@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AutoHub - Marketplace</title>
+    <link rel="stylesheet" href="marketplace.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>AutoHub</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="marketplace.html">Buy Cars</a>
+            <a href="sell-car.html">Sell Car</a>
+        </nav>
+    </header>
+
+    <section class="marketplace">
+
+        <h1>AutoHub Marketplace</h1>
+
+        <p class="subtitle">
+            Find Your Dream Car at the Best Price
+        </p>
+
+        <h2 class="section-title">Available Cars</h2>
+
+        <div id="carList">
+            <p>Loading cars...</p>
+        </div>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Trusted Car Marketplace</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        function loadCars() {
+
+            fetch("http://127.0.0.1:8082/AutoHub/approved-cars")
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Server error: " + response.status);
+                }
+
+                return response.json();
+
+            })
+
+            .then(cars => {
+
+                let output = "";
+
+                if (!Array.isArray(cars) || cars.length === 0) {
+
+                    output = "<p class='no-cars'>No approved cars available.</p>";
+
+                } else {
+
+                    cars.forEach(car => {
+
+                        console.log("Car Listing ID:", car.listingId);
+
+                        output += `
+
+                            <div class="car-card">
+
+                                <div class="car-details">
+
+                                    <h3>${car.carName}</h3>
+
+                                    <p>
+                                        <b>Year:</b> ${car.year}
+                                    </p>
+
+                                    <p>
+                                        <b>Fuel Type:</b> ${car.fuel}
+                                    </p>
+
+                                    <p>
+                                        <b>Description:</b> ${car.description}
+                                    </p>
+
+                                    <h4>
+                                        ₹${Number(car.price).toLocaleString("en-IN")}
+                                    </h4>
+
+                                    <a class="view-details-btn"
+                                       href="http://127.0.0.1:8082/AutoHub/ViewCarDetailsServlet?listingId=${encodeURIComponent(car.listingId)}">
+
+                                        View Details
+
+                                    </a>
+
+                                    <form action="http://127.0.0.1:8082/AutoHub/CarPurchaseBookingServlet"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="listingId"
+                                               value="${car.listingId}">
+
+                                        <button type="submit">
+                                            Book Now
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        `;
+
+                    });
+
+                }
+
+                document.getElementById("carList").innerHTML = output;
+
+            })
+
+            .catch(error => {
+
+                document.getElementById("carList").innerHTML =
+                    "<p class='error-message'>Unable to load cars. Please try again.</p>";
+
+                console.error("Marketplace Error:", error);
+
+            });
+
+        }
+
+        loadCars();
+
+    </script>
+
+</body>
+</html>

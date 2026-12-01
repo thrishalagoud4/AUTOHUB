@@ -1,0 +1,118 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rent a Car - AutoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>AutoHub</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rent.html">Rent a Car</a>
+            <a href="buy.html">Buy a Car</a>
+            <a href="sell.html">Sell a Car</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Rent Your Favourite Car</h1>
+        <p>Choose your car and enjoy your journey with AutoHub.</p>
+    </section>
+
+    <section class="featured-cars">
+        <h2>Available Cars for Rent</h2>
+
+        <div class="car-container">
+
+            <div class="car-card">
+                <img src="images/car1.jpg" alt="Hyundai Creta">
+                <h4>Hyundai Creta</h4>
+                <p>Petrol | Automatic | 2023</p>
+                <p>₹2500 per day</p>
+                <button type="button"
+                    onclick="selectCar('Hyundai Creta')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="car-card">
+                <img src="images/car2.jpg" alt="Tata Nexon">
+                <h4>Tata Nexon</h4>
+                <p>Diesel | Manual | 2022</p>
+                <p>₹2000 per day</p>
+                <button type="button"
+                    onclick="selectCar('Tata Nexon')">
+                    Book Now
+                </button>
+            </div>
+
+            <div class="car-card">
+                <img src="images/car3.jpg" alt="Mahindra Thar">
+                <h4>Mahindra Thar</h4>
+                <p>Petrol | Automatic | 2024</p>
+                <p>₹3000 per day</p>
+                <button type="button"
+                    onclick="selectCar('Mahindra Thar')">
+                    Book Now
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="booking-section">
+
+        <h2>Book Your Car</h2>
+
+       <form action="http://127.0.0.1:8082/AutoHub/BookingServlet"
+      method="post"
+      onsubmit="return validateBooking()">
+
+            <label>Select Car:</label>
+            <select id="car" name="car" required>
+                <option value="">Choose Car</option>
+                <option value="Hyundai Creta">Hyundai Creta</option>
+                <option value="Tata Nexon">Tata Nexon</option>
+                <option value="Mahindra Thar">Mahindra Thar</option>
+            </select>
+
+            <label>Pickup Date:</label>
+            <input type="date" id="pickup" name="pickup" required>
+
+            <label>Return Date:</label>
+            <input type="date" id="return" name="return" required>
+
+            <input type="hidden" id="amount" name="amount">
+
+            <button type="button" onclick="calculatePrice()">
+                Calculate Rent
+            </button>
+
+            <h3 id="result"></h3>
+
+            <button type="submit" id="confirmButton" style="display:none;">
+                Confirm Booking
+            </button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub</p>
+    </footer>
+
+    <script src="rent.js"></script>
+
+</body>
+</html>
+
+

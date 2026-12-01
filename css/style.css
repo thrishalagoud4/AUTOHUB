@@ -1,0 +1,584 @@
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111;
+    color: white;
+}
+
+/* Navigation Bar */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: #000;
+}
+
+header h2 {
+    color: gold;
+    font-size: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 150px 20px;
+    background-color: #1c1c1c;
+}
+
+.hero h1 {
+    color: gold;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 12px 30px;
+    background-color: gold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: white;
+}
+
+/* Services Section */
+
+.services {
+    text-align: center;
+    padding: 60px 30px;
+    background-color: #151515;
+}
+
+.services h2,
+.featured-cars h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.services > p,
+.featured-cars > p {
+    color: #ccc;
+    margin-bottom: 40px;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background-color: #222;
+    border: 1px solid #b89b35;
+    padding: 35px 25px;
+    width: 280px;
+    border-radius: 10px;
+}
+
+.service-card h3 {
+    color: gold;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+/* Featured Cars Section */
+
+.featured-cars {
+    text-align: center;
+    padding: 60px 30px;
+    background-color: #101010;
+}
+
+.car-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.car-card {
+    width: 300px;
+    background-color: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #555;
+    transition: 0.3s;
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    border-color: gold;
+}
+
+.car-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.car-details {
+    padding: 20px;
+}
+
+.car-details h3 {
+    color: gold;
+    margin-bottom: 15px;
+}
+
+.car-details p {
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+.car-details h4 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #000;
+    text-align: center;
+    padding: 30px;
+    color: #ccc;
+}
+
+footer h3 {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin-left: 0;
+    }
+
+    .hero {
+        padding: 100px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .car-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+
+/* Additional Premium Styling */
+
+/* Navigation */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+header h2 {
+    letter-spacing: 1px;
+}
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 150px 20px;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+        url("../images/hero-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.hero p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Service Cards */
+.service-card {
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.15);
+}
+
+/* Car Cards */
+.car-card {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.car-card img {
+    transition: 0.4s ease;
+}
+
+.car-card:hover img {
+    transform: scale(1.05);
+}
+
+.car-card h4 {
+    font-size: 19px;
+    color: gold;
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #333;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+.booking-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.booking-section form {
+    max-width: 400px;
+    margin: auto;
+}
+
+.booking-section input,
+.booking-section select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+.booking-section button {
+    padding: 12px 25px;
+    background: gold;
+    border: none;
+    cursor: pointer;
+}
+
+#result {
+    color: gold;
+    margin-top: 20px;
+}
+
+.booking-section textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: #222;
+    color: white;
+    border: 1px solid #555;
+}
+
+.booking-section label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+}
+
+#result {
+    color: gold;
+    text-align: center;
+    margin-top: 20px;
+}
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background-color: #222;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #555;
+    text-align: center;
+}
+
+th {
+    color: gold;
+}
+
+td {
+    color: white;
+}
+
+/* AutoHub Marketplace */
+
+.marketplace {
+    background-color: #101010;
+    color: white;
+    text-align: center;
+    padding: 60px 30px;
+    min-height: 500px;
+}
+
+.marketplace h1 {
+    color: gold;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.marketplace > p {
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.marketplace h2 {
+    color: gold;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* Car Container */
+
+#carList {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Car Card */
+
+#carList .car-card {
+    width: 300px;
+    background-color: #222;
+    border: 1px solid #b89b35;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+#carList .car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+    border-color: gold;
+}
+
+/* Car Details */
+
+#carList .car-details h3 {
+    color: gold;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#carList .car-details p {
+    color: #ddd;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#carList .car-details h4 {
+    color: gold;
+    font-size: 21px;
+    margin-top: 20px;
+}
+
+/* Marketplace Responsive Design */
+
+@media (max-width: 768px) {
+
+    .marketplace {
+        padding: 40px 15px;
+    }
+
+    .marketplace h1 {
+        font-size: 30px;
+    }
+
+    #carList .car-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
+
+/* Marketplace Section */
+
+.marketplace {
+    background-color: #101010;
+    color: white;
+    text-align: center;
+    padding: 60px 30px;
+    min-height: 500px;
+    
+}
+
+.marketplace h1 {
+    color: gold;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.marketplace > p {
+    color: #ccc;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.marketplace h2 {
+    color: gold;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+#carList {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+#carList .car-card {
+    width: 300px;
+    background-color: #222;
+    border: 1px solid #b89b35;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+#carList .car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.2);
+    border-color: gold;
+}
+
+#carList .car-details h3 {
+    color: gold;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#carList .car-details p {
+    color: #ddd;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#carList .car-details h4 {
+    color: gold;
+    font-size: 21px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .marketplace {
+        padding: 40px 15px;
+    }
+
+    .marketplace h1 {
+        font-size: 30px;
+    }
+
+    #carList .car-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
+/* Featured Car View Details Button */
+
+.featured-cars .car-details button {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 10px;
+    background-color: gold;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.featured-cars .car-details button:hover {
+    background-color: white;
+    transform: scale(1.05);
+}

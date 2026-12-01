@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sell Your Car - AutoHub</title>
+    <link rel="stylesheet" href="sell.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h2>AutoHub</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rent.html">Rent a Car</a>
+            <a href="marketplace.html">Buy a Car</a>
+            <a href="sell.html">Sell a Car</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sell Your Car with AutoHub</h1>
+        <p>List your car and connect with potential buyers.</p>
+    </section>
+
+    <!-- Sell Car Form -->
+    <section class="booking-section">
+
+        <h2>Enter Your Car Details</h2>
+
+        <form action="http://127.0.0.1:8082/AutoHub/SellCarServlet"
+              method="post"
+              enctype="multipart/form-data"
+              onsubmit="return sellCar(event)">
+
+            <label>Car Name:</label>
+            <input type="text" id="carName" name="carName"
+                   placeholder="Enter car name" required>
+
+            <label>Model Year:</label>
+            <input type="number" id="year" name="year"
+                   placeholder="Enter model year"
+                   min="1990" max="2026" required>
+
+            <label>Fuel Type:</label>
+            <select id="fuel" name="fuel" required>
+                <option value="">Select Fuel Type</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <label>Expected Price:</label>
+            <input type="number" id="price" name="price"
+                   placeholder="Enter price in rupees"
+                   min="1" required>
+
+            <label>Car Description:</label>
+            <textarea id="description" name="description"
+                      placeholder="Enter car details"
+                      required></textarea>
+
+            <label>Car Image:</label>
+            <input type="file" id="image" name="image"
+                   accept="image/*" required>
+
+            <button type="submit">Submit Car Details</button>
+
+        </form>
+
+        <p id="result"></p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="sell.js"></script>
+
+</body>
+</html>

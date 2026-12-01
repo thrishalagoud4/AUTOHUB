@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seller Car Listings - AutoHub</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="admin-purchase-bookings.css">
+
+    <style>
+        .booking-container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 40px auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        td.description {
+            min-width: 300px;
+            max-width: 400px;
+            white-space: normal;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #d4af37;
+            color: #111;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .action-btn {
+            padding: 8px 14px;
+            margin: 3px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accept-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>AutoHub Admin</h2>
+
+        <nav>
+            <a href="admin.html">Dashboard</a>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <section class="booking-container">
+
+        <h2>Seller Car Listings</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Listing ID</th>
+                    <th>User ID</th>
+                    <th>Car Name</th>
+                    <th>Year</th>
+                    <th>Fuel</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="sellerCarsTable">
+                <tr>
+                    <td colspan="8">Loading seller cars...</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="admin.html" class="back-btn">Back to Dashboard</a>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Admin Dashboard</p>
+        <p>© 2026 AutoHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        fetch("http://127.0.0.1:8082/AutoHub/admin/view-cars", {
+            method: "GET",
+            credentials: "include"
+        })
+
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Server error: " + response.status);
+            }
+            return response.json();
+        })
+
+        .then(cars => {
+
+            var table = document.getElementById("sellerCarsTable");
+
+            table.innerHTML = "";
+
+            if (cars.length === 0) {
+                table.innerHTML =
+                    "<tr><td colspan='8'>No seller cars found!</td></tr>";
+                return;
+            }
+
+            cars.forEach(car => {
+
+                var row = document.createElement("tr");
+
+                var values = [
+                    car.listingId,
+                    car.userId,
+                    car.carName,
+                    car.year,
+                    car.fuel,
+                    "₹" + car.price,
+                    car.description
+                ];
+
+                values.forEach((value, index) => {
+
+                    var cell = document.createElement("td");
+
+                    cell.textContent = value == null ? "" : value;
+
+                    if (index === 6) {
+                        cell.className = "description";
+                    }
+
+                    row.appendChild(cell);
+
+                });
+
+                // Status column
+                var statusCell = document.createElement("td");
+
+                if (car.listingStatus === "PENDING") {
+
+                    var acceptBtn = document.createElement("button");
+                    acceptBtn.textContent = "Accept";
+                    acceptBtn.className = "action-btn accept-btn";
+
+                    acceptBtn.onclick = function() {
+                        updateCarStatus(car.listingId, "APPROVED");
+                    };
+
+                    var rejectBtn = document.createElement("button");
+                    rejectBtn.textContent = "Reject";
+                    rejectBtn.className = "action-btn reject-btn";
+
+                    rejectBtn.onclick = function() {
+                        updateCarStatus(car.listingId, "REJECTED");
+                    };
+
+                    statusCell.appendChild(acceptBtn);
+                    statusCell.appendChild(rejectBtn);
+
+                } else if (car.listingStatus === "APPROVED") {
+
+                    statusCell.textContent = "Accepted";
+
+                } else {
+
+                    statusCell.textContent = "Rejected";
+
+                }
+
+                row.appendChild(statusCell);
+
+                table.appendChild(row);
+
+            });
+
+        })
+
+        .catch(error => {
+
+            console.log(error);
+
+            document.getElementById("sellerCarsTable").innerHTML =
+                "<tr><td colspan='8'>Unable to load seller car details. Please check the server.</td></tr>";
+
+        });
+
+
+        function updateCarStatus(listingId, status) {
+
+            alert("Status action selected: " + status +
+                  "\nListing ID: " + listingId);
+
+        }
+
+    </script>
+
+</body>
+</html>

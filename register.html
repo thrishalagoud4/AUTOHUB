@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - AutoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>AutoHub</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="booking-section">
+
+        <h2>Create Account</h2>
+
+        <form action="http://127.0.0.1:8082/AutoHub/RegisterServlet"
+              method="post">
+
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+
+            <label>Phone:</label>
+            <input type="text" name="phone" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>Already have an account?</p>
+        <a href="login.html">Login Here</a>
+
+    </section>
+
+    <footer>
+        <h3>AutoHub</h3>
+        <p>Your Journey, Your Choice.</p>
+        <p>© 2026 AutoHub</p>
+    </footer>
+
+</body>
+</html>
